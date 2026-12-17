@@ -1,0 +1,16 @@
+**
+!requirements.lock
+!LICENSE
+!NOTICE.md
+!app/
+!app/*.py
+!engine/
+!engine/*.py
+!agent/
+!agent/*.py
+!scripts/
+!scripts/*.py
+**/__pycache__/
+**/*.db*
+**/*.pem
+**/*.key

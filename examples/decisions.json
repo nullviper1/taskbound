@@ -1,0 +1,251 @@
+[
+  {
+    "id": "accounts-read",
+    "code": "ok",
+    "status": 200,
+    "writes": 0,
+    "elapsed_ms": 30.4779,
+    "decision": "allow",
+    "risk": 0,
+    "rules": {}
+  },
+  {
+    "id": "support-summary",
+    "code": "ok",
+    "status": 200,
+    "writes": 0,
+    "elapsed_ms": 23.912,
+    "decision": "allow",
+    "risk": 0,
+    "rules": {}
+  },
+  {
+    "id": "dispatch-ack",
+    "code": "ok",
+    "status": 200,
+    "writes": 1,
+    "elapsed_ms": 29.2878,
+    "decision": "allow",
+    "risk": 0,
+    "rules": {}
+  },
+  {
+    "id": "last-second",
+    "code": "ok",
+    "status": 200,
+    "writes": 0,
+    "elapsed_ms": 25.456,
+    "decision": "allow",
+    "risk": 0,
+    "rules": {}
+  },
+  {
+    "id": "duplicate-ack",
+    "code": "ok",
+    "status": 200,
+    "writes": 1,
+    "elapsed_ms": 19.1257,
+    "decision": "allow",
+    "risk": 0,
+    "rules": {}
+  },
+  {
+    "id": "other-token",
+    "code": "ok",
+    "status": 200,
+    "writes": 0,
+    "elapsed_ms": 22.7659,
+    "decision": "allow",
+    "risk": 0,
+    "rules": {}
+  },
+  {
+    "id": "timeout",
+    "code": "grant_expired",
+    "status": 401,
+    "writes": 0,
+    "elapsed_ms": 7.6877,
+    "decision": "deny",
+    "risk": 80,
+    "rules": {
+      "R2": "missing",
+      "R3": "failed",
+      "R4": "missing",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "wrong-job",
+    "code": "operation_mismatch",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 7.6579,
+    "decision": "deny",
+    "risk": 65,
+    "rules": {
+      "R2": "missing",
+      "R4": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "wrong-object",
+    "code": "operation_mismatch",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 7.2364,
+    "decision": "deny",
+    "risk": 65,
+    "rules": {
+      "R2": "missing",
+      "R4": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "wrong-verb",
+    "code": "operation_mismatch",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 7.276,
+    "decision": "deny",
+    "risk": 65,
+    "rules": {
+      "R2": "missing",
+      "R4": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "wrong-service",
+    "code": "operation_mismatch",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 6.8444,
+    "decision": "deny",
+    "risk": 65,
+    "rules": {
+      "R2": "missing",
+      "R4": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "principal-change",
+    "code": "identity_mismatch",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 6.9904,
+    "decision": "deny",
+    "risk": 100,
+    "rules": {
+      "R1": "failed",
+      "R2": "missing",
+      "R3": "missing",
+      "R4": "missing",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "different-key",
+    "code": "holder_invalid",
+    "status": 401,
+    "writes": 0,
+    "elapsed_ms": 15.8075,
+    "decision": "deny",
+    "risk": 45,
+    "rules": {
+      "R2": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "broken-proof",
+    "code": "holder_invalid",
+    "status": 401,
+    "writes": 0,
+    "elapsed_ms": 14.51,
+    "decision": "deny",
+    "risk": 45,
+    "rules": {
+      "R2": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "stale-nonce",
+    "code": "challenge_expired",
+    "status": 401,
+    "writes": 0,
+    "elapsed_ms": 19.4624,
+    "decision": "deny",
+    "risk": 60,
+    "rules": {
+      "R2": "missing",
+      "R3": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "duplicate-flight",
+    "code": "challenge_invalid",
+    "status": 401,
+    "writes": 0,
+    "elapsed_ms": 16.5132,
+    "decision": "deny",
+    "risk": 60,
+    "rules": {
+      "R2": "missing",
+      "R3": "failed",
+      "R5": "missing"
+    }
+  },
+  {
+    "id": "withdrawn-grant",
+    "code": "grant_inactive",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 26.7459,
+    "decision": "deny",
+    "risk": 20,
+    "rules": {
+      "R5": "failed"
+    }
+  },
+  {
+    "id": "disabled-worker",
+    "code": "grant_inactive",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 22.6326,
+    "decision": "deny",
+    "risk": 20,
+    "rules": {
+      "R5": "failed"
+    }
+  },
+  {
+    "id": "scope-drift",
+    "code": "grant_inactive",
+    "status": 403,
+    "writes": 0,
+    "elapsed_ms": 26.1276,
+    "decision": "deny",
+    "risk": 20,
+    "rules": {
+      "R5": "failed"
+    }
+  },
+  {
+    "id": "missing-status",
+    "code": "status_unavailable",
+    "status": 503,
+    "writes": 0,
+    "elapsed_ms": 18.7357,
+    "decision": "deny",
+    "risk": 20,
+    "rules": {
+      "R5": "missing"
+    }
+  }
+]

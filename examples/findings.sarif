@@ -1,0 +1,269 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Taskbound",
+          "rules": [
+            {
+              "id": "R1",
+              "name": "identity",
+              "shortDescription": {
+                "text": "Require an approved identity at the pinned key generation."
+              },
+              "properties": {
+                "weight": 20
+              }
+            },
+            {
+              "id": "R2",
+              "name": "holder",
+              "shortDescription": {
+                "text": "Require the enrolled key to sign the exact challenge."
+              },
+              "properties": {
+                "weight": 25
+              }
+            },
+            {
+              "id": "R3",
+              "name": "fresh",
+              "shortDescription": {
+                "text": "Reject stale grants, challenges and duplicate proofs."
+              },
+              "properties": {
+                "weight": 15
+              }
+            },
+            {
+              "id": "R4",
+              "name": "context",
+              "shortDescription": {
+                "text": "Match the approved audience, task, resource, action and scope."
+              },
+              "properties": {
+                "weight": 20
+              }
+            },
+            {
+              "id": "R5",
+              "name": "live",
+              "shortDescription": {
+                "text": "Require current authorization from the registry."
+              },
+              "properties": {
+                "weight": 20
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "R3",
+          "level": "warning",
+          "message": {
+            "text": "timeout \u00b7 grant_expired \u00b7 Reject stale grants, challenges and duplicate proofs."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R3": "failed",
+              "R4": "missing",
+              "R5": "missing"
+            },
+            "risk": 80
+          }
+        },
+        {
+          "ruleId": "R4",
+          "level": "warning",
+          "message": {
+            "text": "wrong-job \u00b7 operation_mismatch \u00b7 Match the approved audience, task, resource, action and scope."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R4": "failed",
+              "R5": "missing"
+            },
+            "risk": 65
+          }
+        },
+        {
+          "ruleId": "R4",
+          "level": "warning",
+          "message": {
+            "text": "wrong-object \u00b7 operation_mismatch \u00b7 Match the approved audience, task, resource, action and scope."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R4": "failed",
+              "R5": "missing"
+            },
+            "risk": 65
+          }
+        },
+        {
+          "ruleId": "R4",
+          "level": "warning",
+          "message": {
+            "text": "wrong-verb \u00b7 operation_mismatch \u00b7 Match the approved audience, task, resource, action and scope."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R4": "failed",
+              "R5": "missing"
+            },
+            "risk": 65
+          }
+        },
+        {
+          "ruleId": "R4",
+          "level": "warning",
+          "message": {
+            "text": "wrong-service \u00b7 operation_mismatch \u00b7 Match the approved audience, task, resource, action and scope."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R4": "failed",
+              "R5": "missing"
+            },
+            "risk": 65
+          }
+        },
+        {
+          "ruleId": "R1",
+          "level": "warning",
+          "message": {
+            "text": "principal-change \u00b7 identity_mismatch \u00b7 Require an approved identity at the pinned key generation."
+          },
+          "properties": {
+            "gates": {
+              "R1": "failed",
+              "R2": "missing",
+              "R3": "missing",
+              "R4": "missing",
+              "R5": "missing"
+            },
+            "risk": 100
+          }
+        },
+        {
+          "ruleId": "R2",
+          "level": "warning",
+          "message": {
+            "text": "different-key \u00b7 holder_invalid \u00b7 Require the enrolled key to sign the exact challenge."
+          },
+          "properties": {
+            "gates": {
+              "R2": "failed",
+              "R5": "missing"
+            },
+            "risk": 45
+          }
+        },
+        {
+          "ruleId": "R2",
+          "level": "warning",
+          "message": {
+            "text": "broken-proof \u00b7 holder_invalid \u00b7 Require the enrolled key to sign the exact challenge."
+          },
+          "properties": {
+            "gates": {
+              "R2": "failed",
+              "R5": "missing"
+            },
+            "risk": 45
+          }
+        },
+        {
+          "ruleId": "R3",
+          "level": "warning",
+          "message": {
+            "text": "stale-nonce \u00b7 challenge_expired \u00b7 Reject stale grants, challenges and duplicate proofs."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R3": "failed",
+              "R5": "missing"
+            },
+            "risk": 60
+          }
+        },
+        {
+          "ruleId": "R3",
+          "level": "warning",
+          "message": {
+            "text": "duplicate-flight \u00b7 challenge_invalid \u00b7 Reject stale grants, challenges and duplicate proofs."
+          },
+          "properties": {
+            "gates": {
+              "R2": "missing",
+              "R3": "failed",
+              "R5": "missing"
+            },
+            "risk": 60
+          }
+        },
+        {
+          "ruleId": "R5",
+          "level": "warning",
+          "message": {
+            "text": "withdrawn-grant \u00b7 grant_inactive \u00b7 Require current authorization from the registry."
+          },
+          "properties": {
+            "gates": {
+              "R5": "failed"
+            },
+            "risk": 20
+          }
+        },
+        {
+          "ruleId": "R5",
+          "level": "warning",
+          "message": {
+            "text": "disabled-worker \u00b7 grant_inactive \u00b7 Require current authorization from the registry."
+          },
+          "properties": {
+            "gates": {
+              "R5": "failed"
+            },
+            "risk": 20
+          }
+        },
+        {
+          "ruleId": "R5",
+          "level": "warning",
+          "message": {
+            "text": "scope-drift \u00b7 grant_inactive \u00b7 Require current authorization from the registry."
+          },
+          "properties": {
+            "gates": {
+              "R5": "failed"
+            },
+            "risk": 20
+          }
+        },
+        {
+          "ruleId": "R5",
+          "level": "warning",
+          "message": {
+            "text": "missing-status \u00b7 status_unavailable \u00b7 Require current authorization from the registry."
+          },
+          "properties": {
+            "gates": {
+              "R5": "missing"
+            },
+            "risk": 20
+          }
+        }
+      ]
+    }
+  ]
+}

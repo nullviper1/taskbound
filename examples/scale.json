@@ -1,0 +1,31 @@
+{
+  "python": "3.12.16",
+  "platform": "Windows",
+  "agents": 500,
+  "workers": 8,
+  "registered_in_s": 7.725,
+  "completed": 500,
+  "operations_per_s": 108.75,
+  "grant": {
+    "count": 500,
+    "median_ms": 21.581,
+    "p95_ms": 35.556,
+    "max_ms": 54.897
+  },
+  "execute": {
+    "count": 500,
+    "median_ms": 48.819,
+    "p95_ms": 65.457,
+    "max_ms": 105.254
+  },
+  "full": {
+    "count": 500,
+    "median_ms": 70.083,
+    "p95_ms": 96.538,
+    "max_ms": 143.782
+  },
+  "database_bytes_including_wal": {
+    "issuer": 6774408,
+    "resource": 5107360
+  }
+}

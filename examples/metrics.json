@@ -1,0 +1,12 @@
+{
+  "cases": 20,
+  "tp": 14,
+  "tn": 6,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "p95_ms": 29.2878,
+  "unexpected_codes_or_effects": []
+}

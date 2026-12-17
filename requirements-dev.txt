@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.7
+bandit==1.9.4
+mypy==2.5.0
+jsonschema-rs==0.66.1

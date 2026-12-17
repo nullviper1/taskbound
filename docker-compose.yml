@@ -1,0 +1,56 @@
+x-base: &base
+  image: taskbound:local
+  pull_policy: never
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
+  networks: [isolated]
+x-check: &check
+  test: ["CMD", "python", "-c", "import http.client as h; c=h.HTTPConnection('127.0.0.1',8000,timeout=2); c.request('GET','/healthz'); exit(c.getresponse().status!=200)"]
+  interval: 4s
+  timeout: 3s
+  retries: 15
+services:
+  provision:
+    <<: *base
+    profiles: ["tools"]
+    volumes: ["authority:/vault/issuer", "trust:/vault/resource", "operator:/vault/operator"]
+    command: ["python", "-m", "scripts.provision", "/vault"]
+  issuer:
+    <<: *base
+    build: .
+    environment:
+      TB_VAULT: /vault/issuer
+      TB_DB: /data/issuer.db
+    volumes: ["authority:/vault/issuer:ro", "registry:/data"]
+    command: ["uvicorn","app.server:issuer","--factory","--host","0.0.0.0","--port","8000","--no-access-log","--no-proxy-headers"]
+    healthcheck: *check
+  resource:
+    <<: *base
+    depends_on:
+      issuer:
+        condition: service_healthy
+    environment:
+      TB_VAULT: /vault/resource
+      TB_DB: /data/resource.db
+      TB_ISSUER_URL: http://issuer:8000
+      TB_DEMO_NETWORK: "1"
+    volumes: ["trust:/vault/resource:ro", "receipts:/data"]
+    command: ["uvicorn","app.server:resource","--factory","--host","0.0.0.0","--port","8000","--no-access-log","--no-proxy-headers"]
+    healthcheck: *check
+  demo:
+    <<: *base
+    profiles: ["tools"]
+    volumes: ["operator:/vault/operator:ro"]
+    entrypoint: ["python", "-m", "scripts.demo", "--compose"]
+    command: []
+networks:
+  isolated:
+    internal: true
+volumes:
+  authority: {}
+  trust: {}
+  operator: {}
+  registry: {}
+  receipts: {}
