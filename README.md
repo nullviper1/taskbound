@@ -2,6 +2,35 @@
 
 **Give an agent five minutes of authority for one exact task. Check that authority again where the work happens.**
 
+## A grant for the wrong shipment
+
+A grant for one shipment cannot authorize a different shipment. The local test checks the HTTP response and counts writes to the resource.
+
+```text
+Request names a different shipment.
+403 operation_mismatch writes 0
+```
+
+<details>
+<summary>Reproduce this example</summary>
+
+Run from the repository root with the development dependencies installed. This example uses synthetic data.
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+from scripts.evaluate import exercise
+cases = json.loads(Path('fixtures/benchmark_data.json').read_bytes())
+case = next(c for c in cases if c['id'] == 'wrong-object')
+print(case['description'])
+result = exercise(case)
+print(result['status'], result['code'], 'writes', result['writes'])
+PY
+```
+
+</details>
+
 A billing agent may read an invoice. Can it acknowledge a shipment using that same permission? What if an operator withdraws permission after the agent prepares its request?
 
 Taskbound answers both questions at the receiving service. A separate issuer signs an Ed25519 JWT. The resource verifies the grant with a pinned public key, checks a fresh proof from the enrolled agent, and queries current authorization before committing an operation. The issued token alone is insufficient.
